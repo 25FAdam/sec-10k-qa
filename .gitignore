@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Data and generated files
+data/pdfs/*.pdf
+index/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

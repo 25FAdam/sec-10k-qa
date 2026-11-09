@@ -1,0 +1,6 @@
+pymupdf4llm
+sentence-transformers
+rank-bm25
+chromadb
+openai
+python-dotenv
