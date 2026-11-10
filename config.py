@@ -5,11 +5,17 @@ load_dotenv()
 
 # Folders
 PDF_FOLDER = "data/pdfs"
+PAGES_FOLDER = "data/pages"
 INDEX_FOLDER = "index"
 
-# Chunking (sizes are in words)
-CHUNK_SIZE_WORDS = 400
-CHUNK_OVERLAP_WORDS = 50
+# PDF parsing
+PARSE_WORKERS = 6
+
+COMPANY_NAMES = {"tesla": "Tesla", "gm": "General Motors", "ford": "Ford"}
+
+# Chunking (in tokens, bge reads max 512)
+CHUNK_SIZE_TOKENS = 500
+CHUNK_OVERLAP_TOKENS = 50
 
 # Search
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
