@@ -12,6 +12,7 @@ INDEX_FOLDER = "index"
 PARSE_WORKERS = 6
 
 COMPANY_NAMES = {"tesla": "Tesla", "gm": "General Motors", "ford": "Ford"}
+YEARS = [2022, 2023, 2024, 2025]
 
 # Chunking (in tokens, bge reads max 512)
 CHUNK_SIZE_TOKENS = 500
