@@ -19,7 +19,9 @@ CHUNK_OVERLAP_TOKENS = 50
 
 # Search
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+COLLECTION_NAME = "chunks"
 TOP_K = 6
+SEARCH_CANDIDATES = 20
 
 # LLM (read from .env)
 LLM_BASE_URL = os.getenv("LLM_BASE_URL")
