@@ -10,7 +10,7 @@ import config
 
 
 def limit_onnx_threads():
-    # onnx grabs all cores in every process, with 6 workers that was way slower
+    
     make_options = onnxruntime.SessionOptions
 
     def one_thread_options():
@@ -71,7 +71,6 @@ def load_all_pages():
         if file.endswith(".pdf")
     ]
 
-    # workers write the json files, after that everything comes from the cache
     todo = [path for path in pdf_paths if not os.path.exists(get_cache_path(path))]
     if todo:
         with ProcessPoolExecutor(max_workers=config.PARSE_WORKERS) as pool:
@@ -83,7 +82,6 @@ def load_all_pages():
     return pages
 
 
-# needed on windows because of the process pool
 if __name__ == "__main__":
     pages = load_all_pages()
     for page in pages:

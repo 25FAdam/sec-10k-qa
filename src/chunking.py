@@ -2,7 +2,6 @@ from transformers import AutoTokenizer
 
 import config
 
-# same tokenizer as the embedding model, it cuts everything after 512 tokens
 tokenizer = AutoTokenizer.from_pretrained(config.EMBEDDING_MODEL)
 
 
@@ -51,10 +50,10 @@ def split_big_block(block, size):
         return [block]
 
     lines = block.split("\n")
-    if not lines[0].startswith("|"):
+    if not any(line.startswith("|") for line in lines):
         return pack(block.split(), size, " ")
 
-    # big table: split by rows, header goes on every part
+    # big table: split by rows, title + header goes on every part
     header_end = next((i + 1 for i, line in enumerate(lines) if line.startswith("|---")), 0)
     # column names / years are often in the row after |---|
     if header_end and header_end < len(lines) and lines[header_end].startswith("||"):
@@ -62,7 +61,7 @@ def split_big_block(block, size):
     header ="\n".join(lines[:header_end])
     longest_row = max((count_tokens(line) for line in lines[header_end:]), default=0)
     if count_tokens(header) + longest_row > size:
-        # text in table form (gm audit report), split it like normal text
+        # text in table form, split it like normal text
         return pack(block.split(), size, " ")
     rows = pack(lines[header_end:], size - count_tokens(header), "\n")
     return [header + "\n" + part if header else part for part in rows]
@@ -70,7 +69,7 @@ def split_big_block(block, size):
 
 def get_overlap(block):
     # no overlap from tables
-    if block.startswith("|"):
+    if block.split("\n")[-1].startswith("|"):
         return ""
     tail = []
     tokens = 0
@@ -82,9 +81,29 @@ def get_overlap(block):
     return " ".join(tail)
 
 
+def merge_headings(blocks):
+    # short blocks (titles like "Consolidated Statements of Operations")
+    # stick to the block after them, so a table keeps its title
+    merged = []
+    heading = []
+    for block in blocks:
+        if not block.startswith("|") and count_tokens(block) < 30:
+            heading.append(block)
+            # many short lines in a row (cover page), don't let it grow forever
+            if count_tokens("\n".join(heading)) > 60:
+                merged.append("\n".join(heading))
+                heading = []
+            continue
+        merged.append("\n".join(heading + [block]))
+        heading = []
+    if heading:
+        merged.append("\n".join(heading))
+    return merged
+
+
 def split_page(text, size):
     blocks = []
-    for block in split_into_blocks(text):
+    for block in merge_headings(split_into_blocks(text)):
         blocks.extend(split_big_block(block, size))
 
     texts = []
