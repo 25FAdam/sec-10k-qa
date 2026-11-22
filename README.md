@@ -16,7 +16,18 @@ Then put your API key into `.env` and the 12 PDF files into `data/pdfs/`.
 
 ## Usage
 
-TODO
+Build the index once (reads the PDFs, about 4 min parsing + 15-20 min
+embedding on a laptop CPU):
+
+    python -m src.index_builder
+
+Then ask questions:
+
+    python ask.py                                     # interactive, empty line quits
+    python ask.py "What was Tesla's total revenue in 2023?"
+
+Every answer cites its sources as [1], [2], ... and lists them below the
+answer with company, year and page number.
 
 ## How it works
 
