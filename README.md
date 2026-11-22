@@ -39,4 +39,18 @@ TODO
 
 ## Evaluation
 
-TODO
+`eval/questions.json` has 21 questions with answers checked by hand in the
+PDFs: single facts, comparisons, trends and three questions the filings
+cannot answer. Run them with:
+
+    python evaluate.py
+
+An answer counts as correct if it contains the expected numbers or words
+(or "could not find" for the unanswerable ones). The script also checks
+whether the expected answer was in the retrieved chunks at all, which
+separates search mistakes from LLM mistakes.
+
+Current result with `openai/gpt-oss-20b` on Groq: 19/21 correct, about
+1 second per question. Both misses are search misses (the right chunk was
+ranked just outside the chunks given to the LLM), and in both cases the
+LLM said it could not find the number instead of guessing.
