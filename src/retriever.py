@@ -24,7 +24,9 @@ chunks_by_id = {c["id"]: c for c in all_chunks}
 
 
 def split_words(text):
-    return re.findall(r"\w+", text.lower())
+    # cut plural s, so "revenue" also matches "Total revenues"
+    words = re.findall(r"\w+", text.lower())
+    return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words]
 
 
 def make_filter(company, year):
