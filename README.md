@@ -50,7 +50,9 @@ sources are listed under the answer:
 
 `eval/questions.json` has 21 questions with answers checked by hand in the
 PDFs: single facts, comparisons, trends and three questions the filings
-cannot answer.
+cannot answer. `expected` holds the words the answer must contain (empty
+means the right answer is "could not find"), and `pages` lists where each
+answer was checked by hand in the PDFs.
 
     python evaluate.py
 
