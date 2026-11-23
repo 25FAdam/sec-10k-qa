@@ -13,28 +13,29 @@ Tested with Python 3.11.
     copy .env.example .env           # macOS/Linux: cp .env.example .env
 
 Put your API key into `.env`. The example uses Groq's free tier with
-`openai/gpt-oss-20b`, but any OpenAI-compatible provider works.
+`openai/gpt-oss-20b` (get a free key at https://console.groq.com/home),
+but any OpenAI-compatible provider works.
 
-## Build the index
+## The index
 
-Put the 12 PDFs into `data/pdfs/`, named like `tesla_2023.pdf`, then run:
+The index is already included, so you can start asking questions right
+away:
+
+- `index/` - the search index
+- `data/pages/` - the parsed PDF pages
+- `data/pdfs/` - the 12 filings, named like `tesla_2023.pdf`
+
+Use the versions in `requirements.txt`, because another `chromadb` version
+may not be able to read the index. On the first run the embedding model
+(about 130 MB) is downloaded once.
+
+To build the index again:
 
     python -m src.index_builder
 
-This runs once and takes about 20-25 minutes on a laptop CPU (4 minutes to
-read the PDFs, the rest to embed the chunks).
-
-## Use a ready-made index
-
-The index is two folders, so it can be copied instead of built:
-
-- `index/` - the search index (about 74 MB)
-- `data/pages/` - the parsed PDF pages (about 7 MB, only needed to rebuild)
-
-If you got them as `index.zip`, unzip it into the project folder and skip
-the build step. The PDFs are not needed for asking questions. Use the
-versions in `requirements.txt`, because another `chromadb` version may not
-be able to read the index.
+This reuses the parsed pages and takes about 15-20 minutes on a laptop CPU
+(embedding the chunks). To read the PDFs again too, delete `data/pages/`
+first, which adds about 4 minutes.
 
 ## Ask questions
 
