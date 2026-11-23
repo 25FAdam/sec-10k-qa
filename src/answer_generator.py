@@ -14,6 +14,7 @@ Rules:
 - Copy numbers exactly as they are written and give the unit (most tables are in millions of dollars).
 - A filing has numbers for several years. In tables the column header shows the year, use the column of the year that was asked.
 - For comparisons, first give the value for each company or year with its source, then compare them.
+- If only part of the answer is in the sources, give that part and say which company or year is missing.
 - Keep it short: the direct answer first, then a few sentences at most."""
 
 
