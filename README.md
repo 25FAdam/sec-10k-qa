@@ -3,49 +3,54 @@
 Ask questions in plain English about the 10-K filings of Tesla, GM and Ford
 (2022-2025). Every answer cites the filing and page it comes from.
 
-## Setup
+## Quick start
 
-Tested with Python 3.11.
+**What you have to do (once):**
 
-    python -m venv .venv
-    .venv\Scripts\activate           # macOS/Linux: source .venv/bin/activate
-    pip install -r requirements.txt
-    copy .env.example .env           # macOS/Linux: cp .env.example .env
+1. Install the packages (tested with Python 3.11):
 
-Put your API key into `.env`. The example uses Groq's free tier with
-`openai/gpt-oss-20b` (get a free key at https://console.groq.com/home),
-but any OpenAI-compatible provider works.
+       python -m venv .venv
+       .venv\Scriptsctivate           # macOS/Linux: source .venv/bin/activate
+       pip install -r requirements.txt
 
-## The index
+2. Add your API key:
 
-The index is already included, so you can start asking questions right
-away:
+       copy .env.example .env           # macOS/Linux: cp .env.example .env
 
-- `index/` - the search index
-- `data/pages/` - the parsed PDF pages
-- `data/pdfs/` - the 12 filings, named like `tesla_2023.pdf`
+   Then open `.env` and replace `your-key-here` with your key. The example
+   uses Groq's free tier with `openai/gpt-oss-20b` (get a free key at
+   https://console.groq.com/home), but any OpenAI-compatible provider
+   works.
 
-Use the versions in `requirements.txt`, because another `chromadb` version
-may not be able to read the index. On the first run the embedding model
-(about 130 MB) is downloaded once.
+**What you can skip:** building the index. The `index/` and `data/pages/`
+folders are already included, so no PDFs and no 20 minute build are
+needed. On the first run the embedding model (about 130 MB) is downloaded
+once.
 
-To build the index again:
-
-    python -m src.index_builder
-
-This reuses the parsed pages and takes about 15-20 minutes on a laptop CPU
-(embedding the chunks). To read the PDFs again too, delete `data/pages/`
-first, which adds about 4 minutes.
+In a new terminal, activate the environment again before running anything
+(`.venv\Scriptsctivate`).
 
 ## Ask questions
 
-    python ask.py                                       # keep asking, empty line quits
+Ask one question:
+
     python ask.py "What was Tesla's total revenue in 2023?"
 
+Or start it without a question and keep asking, an empty line quits:
+
+    python ask.py
+
 Loading takes 10-20 seconds, then each question takes 1-2 seconds. The
-sources are listed under the answer:
+answer cites its sources as [1], [2], ... and lists them below with
+filing and page:
 
     [1] Tesla 10-K 2023, page 39
+
+Example questions:
+
+- What was GM's total net sales and revenue in 2024?
+- Compare GM and Ford total revenue in 2024.
+- Which company had the most employees in 2024?
 
 ## Evaluation
 
@@ -65,6 +70,32 @@ can be told apart from an LLM mistake.
 Result with `openai/gpt-oss-20b`: 20 of 21 correct. The one miss is the
 Tesla revenue trend from 2022 to 2025: the 2022 number was not found, and
 the LLM said so instead of guessing.
+
+## Building the index again (optional)
+
+Only needed if you change the chunking or the PDF reading. The PDFs are
+not included.
+
+- `index/` - the search index, made by `src/index_builder.py`
+- `data/pages/` - the text of every PDF page as JSON, made by
+  `src/pdf_loader.py`
+
+1. Put the 12 10-K PDFs into `data/pdfs/`, named `company_year.pdf` with
+   company `tesla`, `gm` or `ford` and the fiscal year, for example
+   `tesla_2023.pdf`.
+2. To read the PDFs again, delete `data/pages/`. Otherwise the saved pages
+   are reused.
+3. Run:
+
+       python -m src.index_builder
+
+Reading the PDFs takes about 4 minutes, embedding the chunks 15-20 minutes
+on a laptop CPU. To only create and check the pages, without building the
+index, run `python -m src.pdf_loader`. It saves the JSON files and prints
+the start of every page.
+
+Use the versions in `requirements.txt`, because another `chromadb` version
+may not be able to read the index.
 
 ## How it works
 
