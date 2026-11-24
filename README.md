@@ -10,7 +10,7 @@ Ask questions in plain English about the 10-K filings of Tesla, GM and Ford
 1. Install the packages (tested with Python 3.11):
 
        python -m venv .venv
-       .venv\Scriptsctivate           # macOS/Linux: source .venv/bin/activate
+       .venv\Scripts\Activate           # macOS/Linux: source .venv/bin/activate
        pip install -r requirements.txt
 
 2. Add your API key:
@@ -28,7 +28,7 @@ needed. On the first run the embedding model (about 130 MB) is downloaded
 once.
 
 In a new terminal, activate the environment again before running anything
-(`.venv\Scriptsctivate`).
+(`.venv\Scripts\Activate`).
 
 ## Ask questions
 
@@ -144,5 +144,3 @@ Answering a question:
 
 - A question over many years gets only 2 chunks per year, so a number can
   be missed. The LLM then says which year is missing.
-- Questions about other companies, or that need calculations over many
-  rows, are not supported.
