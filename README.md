@@ -71,6 +71,23 @@ Result with `openai/gpt-oss-20b`: 20 of 21 correct. The one miss is the
 Tesla revenue trend from 2022 to 2025: the 2022 number was not found, and
 the LLM said so instead of guessing.
 
+## Checks notebook
+
+`checks.ipynb` holds the checks behind the numbers in the presentation
+(C1-C25): for example the time per answer, how often the answer is in a
+table row, how the tokenizer cuts numbers, that tables are never split,
+and the search rank table. Each check has a short description, the code,
+and the output it printed when I ran it, so the results can be read
+without running anything.
+
+To run it, open the notebook from the project folder and pick the
+project's `.venv` as the kernel (VS Code asks to install `ipykernel` the
+first time). The checks only read the PDFs, the saved pages, the index and
+the test set, nothing is changed. C3, C5 and C9 open the PDFs, so they
+need the PDFs in `data/pdfs/`. Two cells take long or cost tokens and
+are marked: rebuilding the index (C4, off by default) and the model
+comparison (C24, calls the API).
+
 ## Building the index again (optional)
 
 Only needed if you change the chunking or the PDF reading. The PDFs are
